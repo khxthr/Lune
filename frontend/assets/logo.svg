@@ -1,0 +1,14 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="lunarGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#A0D8E6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#4682B4;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <path d="M140 70C140 47.9086 122.091 30 100 30C85.5645 30 72.8539 37.6432 65.6597 49.1235C72.8227 43.4357 81.8291 40 91.6667 40C113.758 40 131.667 57.9086 131.667 80C131.667 87.1065 129.813 93.7792 126.568 99.5562C134.846 92.4842 140 81.849 140 70Z" fill="url(#lunarGradient)"/>
+
+  <path d="M60 130C60 152.091 77.9086 170 100 170C114.436 170 127.146 162.357 134.34 150.877C127.177 156.564 118.171 160 108.333 160C86.242 160 68.3333 142.091 68.3333 120C68.3333 112.893 70.1872 106.221 73.4323 100.444C65.1542 107.516 60 118.151 60 130Z" fill="url(#lunarGradient)"/>
+  
+  <text x="100" y="195" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="bold" letter-spacing="4" fill="#1B2B39">LUNE</text>
+</svg>

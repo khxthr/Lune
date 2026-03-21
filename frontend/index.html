@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUNE - Billing System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <!-- Authentication Container -->
+    <div id="auth-container" class="auth-container hidden">
+        <!-- Login Page -->
+        <div id="login-page" class="auth-page active">
+            <div class="auth-layout">
+                <div class="auth-brand">
+                    <div class="brand-content">
+                        <div class="brand-logo-section">
+                            <h1 class="brand-logo">LUNE</h1>
+                        </div>
+                        <div class="brand-hero">
+                            <h2 class="hero-title">
+                                Invoice faster.<br>
+                                <span class="hero-highlight">Bill smarter.</span><br>
+                                Track everything.
+                            </h2>
+                            <p class="hero-description">Streamline your billing workflow with Midnight Jade's powerful invoicing system. Create, manage, and track invoices in seconds.</p>
+                        </div>
+                        <div class="brand-features">
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>Create professional invoices</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>Track billing history</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>Real-time calculations</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>Download & print invoices</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="auth-form-panel">
+                    <div class="form-content">
+                        <h2 class="form-title">Login to LUNE</h2>
+                        <p class="form-subtitle">Enter your credentials to access your dashboard</p>
+                        <form id="login-form" onsubmit="handleLogin(event)">
+                            <div class="form-group">
+                                <label for="login-email">Email Address</label>
+                                <input type="email" id="login-email" placeholder="you@example.com" required>
+                                <span class="error-message" id="login-email-error"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="login-password">Password</label>
+                                <input type="password" id="login-password" placeholder="••••••••" required>
+                                <span class="error-message" id="login-password-error"></span>
+                            </div>
+                            <button type="submit" class="btn-primary">Login</button>
+                        </form>
+                        <p class="auth-link">Don't have an account? <a href="#" onclick="showRegister(event)">Create one</a></p>
+                        <p class="auth-link"><a href="#" onclick="showForgotPassword(event)">Forgot Password?</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Page -->
+        <div id="register-page" class="auth-page">
+            <div class="auth-layout">
+                <div class="auth-brand">
+                    <div class="brand-content">
+                        <div class="brand-logo-section">
+                            <h1 class="brand-logo">LUNE</h1>
+                        </div>
+                        <div class="brand-hero">
+                            <h2 class="hero-title">
+                                Invoice faster.<br>
+                                <span class="hero-highlight">Bill smarter.</span><br>
+                                Track everything.
+                            </h2>
+                            <p class="hero-description">Streamline your billing workflow with Midnight Jade's powerful invoicing system. Create, manage, and track invoices in seconds.</p>
+                        </div>
+                        <div class="brand-features">
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>Create professional invoices</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>Track billing history</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>Real-time calculations</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>Download & print invoices</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="auth-form-panel">
+                    <div class="form-content">
+                        <h2 class="form-title">Create Account</h2>
+                        <p class="form-subtitle">Join LUNE and start billing smarter today</p>
+                        <form id="register-form" onsubmit="handleRegister(event)">
+                            <div class="form-group">
+                                <label for="register-email">Email Address</label>
+                                <input type="email" id="register-email" placeholder="you@example.com" required>
+                                <span class="error-message" id="register-email-error"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-password">Password (min. 6 characters)</label>
+                                <input type="password" id="register-password" placeholder="••••••••" required>
+                                <span class="error-message" id="register-password-error"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-confirm">Confirm Password</label>
+                                <input type="password" id="register-confirm" placeholder="••••••••" required>
+                                <span class="error-message" id="register-confirm-error"></span>
+                            </div>
+                            <button type="submit" class="btn-primary">Create Account</button>
+                        </form>
+                        <p class="auth-link">Already have an account? <a href="#" onclick="showLogin(event)">Login</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Forgot Password Page -->
+        <div id="forgot-page" class="auth-page">
+            <div class="auth-layout">
+                <div class="auth-brand">
+                    <div class="brand-content">
+                        <div class="brand-logo-section">
+                            <h1 class="brand-logo">LUNE</h1>
+                        </div>
+                        <div class="brand-hero">
+                            <h2 class="hero-title">
+                                Invoice faster.<br>
+                                <span class="hero-highlight">Bill smarter.</span><br>
+                                Track everything.
+                            </h2>
+                            <p class="hero-description">Streamline your billing workflow with Midnight Jade's powerful invoicing system. Create, manage, and track invoices in seconds.</p>
+                        </div>
+                        <div class="brand-features">
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>Create professional invoices</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>Track billing history</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>Real-time calculations</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <span>Download & print invoices</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="auth-form-panel">
+                    <div class="form-content">
+                        <h2 class="form-title">Reset Password</h2>
+                        <p class="form-subtitle">Enter your email and new password</p>
+                        <form id="reset-form" onsubmit="handleReset(event)">
+                            <div class="form-group">
+                                <label for="reset-email">Email Address</label>
+                                <input type="email" id="reset-email" placeholder="you@example.com" required>
+                                <span class="error-message" id="reset-email-error"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="reset-password">New Password (min. 6 characters)</label>
+                                <input type="password" id="reset-password" placeholder="••••••••" required>
+                                <span class="error-message" id="reset-password-error"></span>
+                            </div>
+                            <button type="submit" class="btn-primary">Reset Password</button>
+                        </form>
+                        <p class="auth-link"><a href="#" onclick="showLogin(event)">Back to Login</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- App Container -->
+    <div id="app-container" class="app-container hidden">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <img src="assets/logo.svg" alt="LUNE Logo" class="sidebar-logo">
+                    <div class="logo">LUNE</div>
+                </div>
+                <p class="company-name">Madras Heat Treaters</p>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-page="billing" onclick="navigateTo('billing')">
+                    <span class="nav-icon">📄</span>
+                    <span>New Invoice</span>
+                </button>
+                <button class="nav-item" data-page="history" onclick="navigateTo('history')">
+                    <span class="nav-icon">📋</span>
+                    <span>History</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar" id="user-avatar">U</div>
+                    <div class="user-details">
+                        <p class="user-email" id="user-email">user@email.com</p>
+                        <button class="btn-logout" onclick="handleLogout()">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Billing Page -->
+            <div id="billing-page" class="page active">
+                <div class="page-header">
+                    <h1>Create New Invoice</h1>
+                </div>
+                <div class="page-content">
+                    <div class="billing-container">
+                        <!-- Customer Details -->
+                        <div class="section">
+                            <h3>Customer Details</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="customer-name">Customer Name</label>
+                                    <input type="text" id="customer-name" placeholder="Enter customer name" autocomplete="off">
+                                    <div class="autocomplete-dropdown" id="customer-autocomplete"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="company-name">Company Name</label>
+                                    <input type="text" id="company-name" placeholder="Enter company name" autocomplete="off">
+                                    <div class="autocomplete-dropdown" id="company-autocomplete"></div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="customerGST">Customer GST Number</label>
+                                    <input type="text" id="customerGST" placeholder="Enter customer GST number" autocomplete="off">
+                                </div>
+                                <div class="form-group">
+                                    <label for="ourGST">Company GST No</label>
+                                    <input type="text" id="ourGST" placeholder="Enter company GST number" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Invoice Details -->
+                        <div class="section">
+                            <h3>Invoice Details</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="invoiceDate">Date</label>
+                                    <input type="date" id="invoiceDate">
+                                </div>
+                                <div class="form-group">
+                                    <label for="dueDate">Due Date</label>
+                                    <input type="date" id="dueDate">
+                                </div>
+                                <div class="form-group">
+                                    <label for="orderNo">Your Order No</label>
+                                    <input type="text" id="orderNo" placeholder="Enter order number" autocomplete="off">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="dcNo">DC No</label>
+                                    <input type="text" id="dcNo" placeholder="Enter delivery number" autocomplete="off">
+                                </div>
+                                <div class="form-group">
+                                    <label for="sacCode">SAC Code</label>
+                                    <input type="text" id="sacCode" placeholder="Enter SAC code" autocomplete="off">
+                                </div>
+                                <div class="form-group">
+                                    <label for="paymentTerms">Payment Terms</label>
+                                    <input type="text" id="paymentTerms" placeholder="e.g., Cash" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="section">
+                            <div class="section-header">
+                                <h3>Items</h3>
+                                <button class="btn-secondary" onclick="addBillItem()">+ Add Item</button>
+                            </div>
+                            <div class="table-wrapper">
+                                <table class="items-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Item Description</th>
+                                            <th>Quantity</th>
+                                            <th>Unit</th>
+                                            <th>Price</th>
+                                            <th>CGST %</th>
+                                            <th>SGST %</th>
+                                            <th>Amount</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="items-tbody">
+                                        <!-- Rows added dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Summary Section -->
+                        <div class="summary-section">
+                            <!-- Totals -->
+                            <div class="totals-section">
+                                <div class="totals-row">
+                                    <label>Subtotal (₹)</label>
+                                    <span id="subtotal" class="amount">0.00</span>
+                                </div>
+                                <div class="totals-row">
+                                    <label>CGST (₹)</label>
+                                    <span id="cgst-total" class="amount">0.00</span>
+                                </div>
+                                <div class="totals-row">
+                                    <label>SGST (₹)</label>
+                                    <span id="sgst-total" class="amount">0.00</span>
+                                </div>
+                                <div class="totals-row grand-total">
+                                    <label>Grand Total (₹)</label>
+                                    <span id="grand-total" class="amount">0.00</span>
+                                </div>
+                            </div>
+
+                            <!-- Actions -->
+                            <div class="actions-section">
+                                <button class="btn-secondary" onclick="saveDraft()">Save Draft</button>
+                                <button class="btn-primary" onclick="generateInvoice()">Generate Invoice</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Invoice Page -->
+            <div id="invoice-page" class="page">
+                <div class="page-header">
+                    <h1>Invoice Preview</h1>
+                    <div class="invoice-actions">
+                        <button class="btn-secondary" onclick="printInvoice()">🖨 Print</button>
+                        <button class="btn-primary" onclick="downloadInvoicePDF()">⬇ Download PDF</button>
+                    </div>
+                </div>
+                <div class="page-content">
+                    <div id="invoice-container" class="invoice-container">
+                        <!-- Invoice generated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Page -->
+            <div id="history-page" class="page">
+                <div class="page-header">
+                    <h1>Billing History</h1>
+                </div>
+                <div class="page-content">
+                    <div class="history-container">
+                        <!-- Search Filters -->
+                        <div class="section search-section">
+                            <h3>Search & Filter</h3>
+                            <div class="form-row">
+                                <div class="form-group flex-1">
+                                    <label for="filter-company">Company Name</label>
+                                    <input type="text" id="filter-company" placeholder="Search by company" autocomplete="off">
+                                </div>
+                                <div class="form-group flex-1">
+                                    <label for="filter-customer">Customer Name</label>
+                                    <input type="text" id="filter-customer" placeholder="Search by customer" autocomplete="off">
+                                </div>
+                                <button class="btn-secondary align-self-end" onclick="applyFilters()">Search</button>
+                                <button class="btn-secondary-outline align-self-end" onclick="clearFilters()">Clear</button>
+                            </div>
+                        </div>
+
+                        <!-- Results Table -->
+                        <div class="section">
+                            <h3>Bills</h3>
+                            <div class="table-wrapper">
+                                <table class="history-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Invoice #</th>
+                                            <th>Date</th>
+                                            <th>Company</th>
+                                            <th>Customer</th>
+                                            <th>Total (₹)</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="history-tbody">
+                                        <!-- Rows added dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div id="no-results" class="no-results">No bills found. Create a new invoice to get started.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
