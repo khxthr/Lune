@@ -184,6 +184,3 @@ The frontend is configured to call the backend at:
 
 ---
 
-## License
-
-Add your preferred license here (for example, MIT).
