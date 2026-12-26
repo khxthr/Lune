@@ -1,0 +1,37 @@
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("../assets/fonts/schibsted-grotesk.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+:root {
+  --ink: #10261f; --soft: #52665e; --line: #d5deda; --field: #aebdb6;
+  --mist: #f1f6f4; --paper: #fff; --jade: #0b7a55; --jade-deep: #075a3f; --jade-tint: #dff0e8;
+  --marigold: #d98a00; --marigold-tint: #fdf0d5; --marigold-ink: #7a4b00;
+  --red: #b3261e; --red-tint: #fbe6e3;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 15px/1.5 "Schibsted Grotesk", system-ui, sans-serif; color: var(--ink); background: var(--paper); font-feature-settings: "tnum"; }
+h1, h2, h3, p, dl, dd, ul, figure { margin: 0; }
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; letter-spacing: -.015em; }
+ul { padding: 0; list-style: none; }
+a { color: var(--jade); text-underline-offset: 3px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--marigold); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 8px 16px; border: 1px solid var(--field); border-radius: 6px; background: var(--paper); font-weight: 600; text-decoration: none; color: var(--ink); white-space: nowrap; }
+.btn:hover { background: var(--mist); }
+.btn.primary { background: var(--jade); border-color: var(--jade); color: #fff; }
+.btn.primary:hover { background: var(--jade-deep); }
+.btn.danger { color: var(--red); }
+.btn:disabled { opacity: .55; cursor: default; }
+.btn.small { min-height: 32px; padding: 4px 11px; font-size: 14px; }
+.link { border: 0; background: none; padding: 0; color: var(--jade); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.brand { display: inline-flex; align-items: center; gap: 9px; font-size: 22px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); text-decoration: none; }
+.brand img { height: 30px; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }

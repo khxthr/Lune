@@ -1,0 +1,39 @@
+.docview { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
+.sheet-scroll { overflow-x: auto; }
+.sheet { background: #fff; border: 1px solid var(--line); padding: 38px 40px; min-width: 700px; font-size: 13.5px; line-height: 1.45; }
+.sheet .row { display: flex; justify-content: space-between; gap: 30px; }
+.sheet .logo { max-width: 170px; max-height: 64px; display: block; margin-bottom: 8px; }
+.sheet .name { font-size: 20px; font-weight: 700; }
+.sheet h2 { font-size: 27px; font-weight: 800; color: var(--jade); text-align: right; }
+.sheet .stamp { color: var(--red); font-weight: 800; font-size: 18px; text-align: right; }
+.sheet .k { color: var(--soft); font-size: 12px; }
+.sheet .meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 16px; background: var(--mist); padding: 14px 16px; margin: 20px 0; }
+.sheet .meta b { display: block; white-space: pre-line; overflow-wrap: anywhere; }
+.sheet .parties { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 20px; }
+.sheet .parties strong { font-size: 16px; }
+.sheet table { width: 100%; border-collapse: collapse; }
+.sheet th { text-align: left; font-weight: 500; color: var(--soft); font-size: 12px; padding: 6px 5px; border-bottom: 1.5px solid var(--ink); }
+.sheet td { padding: 8px 5px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.sheet .num { text-align: right; white-space: nowrap; }
+.sheet .after { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 34px; margin: 16px 0; align-items: start; }
+.sheet .tt { margin-top: 12px; font-size: 12px; }
+.sheet .tt th { border-bottom: 1px solid var(--line); }
+.sheet .tt th, .sheet .tt td { padding: 4px 4px 4px 0; }
+.sheet .money div { display: flex; justify-content: space-between; padding: 4px 0; }
+.sheet .money .grand { border-block: 1.5px solid var(--ink); font-size: 17px; font-weight: 800; padding: 8px 0; margin: 5px 0; }
+.sheet .decl { font-weight: 700; margin: 6px 0; }
+.sheet .block { margin-top: 10px; white-space: pre-line; }
+.sheet .foot { display: grid; grid-template-columns: 1.3fr .8fr 1fr; gap: 20px; border-top: 1px solid var(--line); margin-top: 20px; padding-top: 14px; }
+.sheet .foot .sign { text-align: right; display: flex; flex-direction: column; justify-content: space-between; min-height: 110px; }
+.sheet .qr { width: 104px; } .sheet .qr img { width: 100%; display: block; image-rendering: pixelated; }
+.pay li { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+@media (max-width: 1100px) { .docview { grid-template-columns: minmax(0, 1fr); } }
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body { background: #fff; }
+  .side, .bar, .head, .docview aside, .notice, #toasts { display: none !important; }
+  .shell, .docview { display: block; } main.view { padding: 0; max-width: none; }
+  .sheet-scroll { overflow: visible; }
+  .sheet { zoom: 1 !important; border: 0; padding: 0; min-width: 0; font-size: 11.5px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .sheet tr, .sheet .foot, .sheet .after { break-inside: avoid; }
+}

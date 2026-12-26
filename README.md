@@ -1,186 +1,78 @@
-# LUNE - Billing & Invoice System
+# Lune
 
-A modern, dark-themed billing and invoice generation system built for creating professional GST invoices with real-time calculations.
+GST billing for Indian businesses: invoices, payments, and the figures for GSTR-1.
 
----
+Flask and MongoDB on the server, plain HTML, CSS and JavaScript in the browser. There is no build step.
 
-## Features
+## Run it
 
-- Create and manage invoices
-- Add multiple items dynamically
-- Real-time calculation of:
-	- Subtotal
-	- CGST and SGST
-	- Grand Total
-- Amount in words generation
-- GST support:
-	- Company GST No
-	- Customer GST No
-- Invoice preview
-- Print invoice
-- Download invoice as PDF
-- Modern dark UI (SaaS style)
-
----
-
-## Tech Stack
-
-### Frontend
-- HTML5
-- CSS3
-- JavaScript (Vanilla)
-
-### Backend
-- Python (Flask)
-- MongoDB
-
----
-
-## Project Structure
-
-```text
-LUNE/
-├── backend/
-│   ├── app.py
-│   ├── requirements.txt
-│   ├── controllers/
-│   ├── models/
-│   ├── routes/
-│   └── utils/
-├── frontend/
-│   ├── index.html
-│   ├── script.js
-│   ├── style.css
-│   ├── pages/
-│   ├── js/
-│   └── css/
-└── database/
-```
-
----
-
-## Installation and Setup
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/your-username/lune-billing-system.git
-cd lune-billing-system
-```
-
-### 2. Set up the backend
+You need Python 3.11 or newer, and MongoDB running on this computer.
 
 ```bash
 cd backend
 python -m venv .venv
-```
-
-Activate virtual environment:
-
-- Windows PowerShell:
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-- macOS/Linux:
-
-```bash
-source .venv/bin/activate
-```
-
-Install dependencies:
-
-```bash
+.venv\Scripts\activate          # Windows. On macOS or Linux: source .venv/bin/activate
 pip install -r requirements.txt
-```
-
-### 3. Configure environment variables (optional but recommended)
-
-The backend reads these variables:
-
-- `SECRET_KEY` (default: `your-secret-key-change-in-production`)
-- `MONGO_URI` (default: `mongodb://localhost:27017/lune_db`)
-- `JWT_EXPIRATION_HOURS` (default: `24`)
-
-Example (Windows PowerShell):
-
-```powershell
-$env:SECRET_KEY = "replace-with-strong-secret"
-$env:MONGO_URI = "mongodb://localhost:27017/lune_db"
-$env:JWT_EXPIRATION_HOURS = "24"
-```
-
-### 4. Start MongoDB
-
-Make sure MongoDB is running locally on `mongodb://localhost:27017`.
-
-### 5. Run the backend API
-
-From the `backend` folder:
-
-```bash
 python app.py
 ```
 
-Backend runs at:
+On a Mac, AirPlay often uses port 5000. Start it with `PORT=5001 .venv/bin/python app.py` and open port 5001 instead.
 
-- `http://127.0.0.1:5000`
-- Health check: `http://127.0.0.1:5000/api/health`
+Open <http://127.0.0.1:5000>. The server also serves the website, so the old second server on port 5500 is not needed.
 
-### 6. Run the frontend
+Settings are optional on your own computer. To change them, copy `backend/.env.example` to `backend/.env`.
 
-From the project root:
+## What it does
+
+- **Documents:** tax invoice, bill of supply, credit note, debit note, delivery challan (Rule 55), quotation, proforma
+- **Challan to invoice:** make an invoice from a challan, or bill several challans on one invoice. The challan numbers are printed on it, and a challan cannot be billed twice
+- **Tax:** CGST with SGST or UTGST, IGST, cess, discounts per item or on the whole invoice (% or ₹), GST-inclusive rates, reverse charge, exports and SEZ with IGST or under LUT, nil-rated and exempt items, composition scheme
+- **Checks before issue (CGST Rule 46):** GSTIN check digit, HSN/SAC length, place of supply, buyer address, 16-character numbers, required declarations
+- **Numbering:** consecutive for each document type and financial year. Issued documents are locked and can only be cancelled or corrected with a note
+- **Payments:** part payments, TDS deducted, outstanding by invoice and by customer, ageing, UPI QR code
+- **Reports:** dashboard, GSTR-1 tables, HSN summary, GSTR-3B outward supplies, sales register, CSV files
+- **PDF:** real text, with original, duplicate and triplicate copies
+
+## What it does not do
+
+- It does not connect to the GST portal, the e-invoice portal (IRP) or the e-way bill portal. You register there and paste the IRN or e-way bill number into the invoice.
+- It does not track purchases or input tax credit, so it cannot give the net GST payable.
+- The CSV files are for checking and for your accountant. They are not in the portal's upload format.
+- Rates and limits are in `backend/utils/gst.py`. Update them when the GST Council changes them, and check returns with an accountant before filing.
+
+## Before you put it online
+
+1. Set `SECRET_KEY`, `MONGO_URI` (with a password) and `APP_URL` in the environment.
+2. Serve it over HTTPS behind a proxy, and set `TRUSTED_PROXIES` to match.
+3. Fill in the `SMTP_` settings. Until then, password reset and emailing invoices stay off.
+4. Turn on automatic database backups. GST records must be kept for years. **Settings > Backup** also downloads one account's data as a file.
+
+## Bills from the first version
+
+They stay in the database unchanged and open as they were saved. You can print them, record payments on them, cancel them, or copy them to a new invoice. People need to log in again once, and new passwords need 8 characters.
+
+## Tests
 
 ```bash
-cd frontend
-python -m http.server 5500
+cd backend
+pip install -r requirements-dev.txt
+python -m pytest
 ```
 
-Open:
+The tests need MongoDB. They use a separate database called `lune_test` and delete it afterwards.
 
-- `http://127.0.0.1:5500/index.html`
+## Code
 
-The frontend is configured to call the backend at:
+```text
+backend/app.py                    starts the server
+backend/config/                   settings, database and indexes
+backend/middleware/               passwords, login, rate limits
+backend/models/bill_model.py      documents, balances, numbering, old bills
+backend/routes/                   the API
+backend/utils/gst.py              all GST rules and tax arithmetic
+backend/utils/generate_invoice.py the PDF
+frontend/index.html               public page
+frontend/app.html, js/, css/      the app
+```
 
-- `http://127.0.0.1:5000/api`
-
----
-
-## API Endpoints
-
-### Auth
-
-- `POST /api/signup`
-- `POST /api/login`
-- `POST /api/reset-password`
-
-### Bills
-
-- `POST /api/bills`
-- `GET /api/bills`
-- `GET /api/bills/<bill_id>`
-- `PUT /api/bills/<bill_id>`
-- `DELETE /api/bills/<bill_id>`
-- `GET /api/bills/filter?company=&customer=`
-
----
-
-## Usage Flow
-
-1. Register a new account or log in.
-2. Create an invoice by entering company/customer details and items.
-3. Review real-time totals including GST.
-4. Save and manage invoices from history.
-5. Preview, print, or download invoice as PDF.
-
----
-
-## Notes
-
-- JWT authentication is used for protected bill endpoints.
-- Bills are scoped per authenticated user.
-- CORS is enabled for `/api/*` routes.
-
----
-
+Schibsted Grotesk is used under the SIL Open Font License. `frontend/vendor/qrcode.js` is qrcode-generator, under the MIT licence.
