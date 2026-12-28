@@ -80,6 +80,9 @@ def save_business():
         problem = gst.gstin_error(gstin, supplier=True)
         if problem:
             raise ApiError(problem)
+        if state and state != gstin[:2]:
+            raise ApiError(f'Your GSTIN starts with {gstin[:2]}, which is {gst.STATES[gstin[:2]]}, but the state is '
+                           f'{gst.STATES[state]}. Correct the GSTIN or the state.')
         state = gstin[:2]
     if not state:
         raise ApiError('Choose your state.')

@@ -11,7 +11,7 @@ export async function settings(el, { app }) {
       ${field('GSTIN', 'gstin', b.gstin, { maxlength: 15, style: 'text-transform:uppercase', autocomplete: 'off', hint: 'Your state fills in from this.' })}
       ${field('Legal name', 'legalName', b.legalName, { required: true, hint: 'As on your GST registration' })}${field('Trade name', 'tradeName', b.tradeName)}
       ${field('What you do', 'tagline', b.tagline, { placeholder: 'For example, metal heat treatment' })}${field('Address', 'address', b.address, { wide: true })}
-      ${field('City', 'city', b.city)}${select('State', 'stateCode', states(cfg.states, b.stateCode))}${field('PIN code', 'pincode', b.pincode, { inputmode: 'numeric', maxlength: 6 })}
+      ${field('City', 'city', b.city)}${select('State', 'stateCode', states(cfg.states, b.stateCode), { hint: html`<span id="state-note" role="status"></span>` })}${field('PIN code', 'pincode', b.pincode, { inputmode: 'numeric', maxlength: 6 })}
       ${field('Phone', 'phone', b.phone, { type: 'tel' })}${field('Email', 'email', b.email, { type: 'email' })}
       <div class="field wide"><span>Logo</span><div class="filters" style="align-items:center;margin:0"><img id="logo" alt="Your logo" style="max-height:56px;max-width:180px" ${logo ? html`src="${logo}"` : html`hidden`}><input type="file" id="logo-file" accept="image/png,image/jpeg" aria-label="Choose a logo"><button type="button" class="link" id="logo-remove" ${logo ? '' : html`hidden`}>Remove</button></div><small>PNG or JPG, under 300 KB</small></div></div></section>
     <section class="panel"><h2>GST</h2><div class="grid">${select('Yearly turnover', 'turnover', options(cfg.turnover, b.turnover), { hint: 'Sets the HSN length and e-invoice reminders.' })}${field('LUT reference (ARN)', 'lut', b.lut, { hint: 'Only for exports or SEZ sales without IGST. Renew it every financial year.' })}</div></section>
@@ -25,10 +25,12 @@ export async function settings(el, { app }) {
   $('#backup', el).onclick = (e) => busy(e.target, () => download('/export'));
 
   const form = $('#biz-form', el);
-  const sync = () => {
-    const reg = form.registration.value, code = form.gstin.value.slice(0, 2);
+  const sync = (e) => {
+    const reg = form.registration.value, code = form.gstin.value.trim().slice(0, 2), known = reg !== 'unregistered' && cfg.states[code];
     form.gstin.closest('.field').hidden = reg === 'unregistered';
-    if (reg !== 'unregistered' && cfg.states[code]) form.stateCode.value = code;
+    // Only a change to the GSTIN itself fills in the state. Otherwise a state the user picks would jump back.
+    if (known && ['gstin', 'registration'].includes(e?.target.name)) form.stateCode.value = code;
+    $('#state-note', el).textContent = known && form.stateCode.value !== code ? `Your GSTIN starts with ${code}, which is ${known}. Correct the GSTIN or the state.` : '';
     $('#sample', el).textContent = `Your next invoice will be ${(form.p_invoice.value || 'INV').toUpperCase()}/${b.fy}/${String(form.nextInvoice.value || 1).padStart(4, '0')}. Numbers restart each April.`;
   };
   form.addEventListener('input', sync); sync();

@@ -467,3 +467,11 @@ def test_pdf_with_indian_scripts_and_fine_rates(api):
     buyer = {**doc()['buyer'], 'name': 'காவேரி டூல்ஸ் राम ट्रेडर्स & Co <b>'}
     a = issue(api, buyer=buyer).json
     assert api('GET', f"/bills/{a['id']}/pdf").data[:4] == b'%PDF'
+
+
+def test_business_state_must_match_gstin(api):
+    other = '29' if BUSINESS['gstin'][:2] != '29' else '27'
+    r = api('PUT', '/business', {**BUSINESS, 'stateCode': other})
+    assert r.status_code == 400 and 'Correct the GSTIN or the state' in r.json['error']
+    r = api('PUT', '/business', {**BUSINESS, 'stateCode': ''})
+    assert r.status_code == 200 and r.json['stateCode'] == BUSINESS['gstin'][:2]
